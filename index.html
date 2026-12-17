@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="DapurKita - kumpulan resep sederhana untuk masak sehari-hari.">\n
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <title>DapurKita — Resep Sehari-hari</title>
+  <style>
+    :root {
+      --ink: #20251f;
+      --muted: #7c837b;
+      --green: #547b5a;
+      --green-dark: #3e6245;
+      --soft: #f4f6f1;
+      --line: #e9ede6;
+      --white: #fff;
+      --shadow: 0 12px 35px rgba(35, 48, 35, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #fff; color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .app { max-width: 1100px; margin: auto; padding: 0 22px 60px; }
+    header {
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; font-size: 21px; letter-spacing: -.7px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 12px; background: var(--green);
+      color: white; display: grid; place-items: center; font-size: 19px;
+    }
+    .header-note { color: var(--muted); font-size: 13px; }
+    .hero {
+      margin: 30px 0 26px; border-radius: 25px; background: var(--soft);
+      padding: 34px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 20px;
+      overflow: hidden;
+    }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+    h1 { margin: 10px 0 12px; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -1.8px; }
+    .hero p { margin: 0; color: #687166; line-height: 1.7; max-width: 480px; }
+    .hero-art { text-align: center; font-size: clamp(80px, 13vw, 140px); filter: drop-shadow(0 14px 15px rgba(48,65,44,.12)); }
+    .search-wrap { position: relative; margin: 0 0 27px; }
+    .search-wrap span { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); color: #929a90; }
+    #search {
+      width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 14px;
+      padding: 15px 16px 15px 47px; outline: none; transition: .2s;
+    }
+    #search:focus { border-color: #9bb49d; box-shadow: 0 0 0 4px rgba(84,123,90,.09); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 26px 0 16px; }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -.5px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 5px; }
+    .categories { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 23px; }
+    .chip {
+      border: 1px solid var(--line); background: #fff; color: #596257; border-radius: 99px;
+      padding: 9px 15px; font-size: 13px; font-weight: 650;
+    }
+    .chip.active { background: var(--green); border-color: var(--green); color: #fff; }
+    .toolbar { display:flex; align-items:center; gap:8px; }
+    .text-button { border:0; background:transparent; color:var(--green-dark); font-weight:750; padding:8px 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .recipe-card {
+      border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: white;
+      transition: transform .2s, box-shadow .2s; cursor: pointer;
+    }
+    .recipe-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .food-art { height: 166px; background: var(--soft); display: grid; place-items: center; font-size: 76px; position: relative; }
+    .time-pill { position:absolute; left:12px; top:12px; background:rgba(255,255,255,.93); border-radius:99px; padding:6px 10px; font-size:11px; font-weight:750; color:#515b50; }
+    .fav {
+      position:absolute; right:11px; top:10px; width:34px; height:34px; border:0; border-radius:50%;
+      background:rgba(255,255,255,.94); color:#687166; font-size:18px; display:grid; place-items:center;
+    }
+    .fav.saved { color:#d65d61; }
+    .card-body { padding: 15px 16px 17px; }
+    .card-category { color:var(--green); text-transform:uppercase; letter-spacing:1px; font-size:10px; font-weight:850; }
+    .card-title { margin:7px 0 6px; font-size:17px; letter-spacing:-.3px; }
+    .card-desc { margin:0; color:var(--muted); font-size:12px; line-height:1.55; min-height:38px; }
+    .card-foot { margin-top:13px; display:flex; justify-content:space-between; align-items:center; color:#7b8378; font-size:11px; }
+    .empty { grid-column:1/-1; padding:45px 15px; text-align:center; background:var(--soft); border-radius:18px; color:var(--muted); }
+    footer { margin-top:48px; border-top:1px solid var(--line); padding-top:22px; text-align:center; color:var(--muted); font-size:12px; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(25,31,25,.48); z-index:5; display:none; align-items:center; justify-content:center; padding:16px; }
+    .modal-backdrop.show { display:flex; }
+    .modal { width:min(620px,100%); max-height:90vh; overflow:auto; background:#fff; border-radius:22px; box-shadow:0 25px 80px rgba(0,0,0,.2); }
+    .modal-top { height:175px; background:var(--soft); display:grid; place-items:center; font-size:88px; position:relative; }
+    .close { position:absolute; right:14px; top:14px; border:0; background:#fff; border-radius:50%; width:36px; height:36px; font-size:20px; }
+    .modal-content { padding:23px; }
+    .modal-content h2 { font-size:27px; margin:6px 0 8px; }
+    .modal-content p { color:var(--muted); line-height:1.6; margin:0 0 18px; }
+    .meta { display:flex; gap:18px; color:#657061; font-size:12px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .recipe-columns { display:grid; grid-template-columns:.8fr 1.2fr; gap:25px; margin-top:20px; }
+    h3 { font-size:15px; margin:0 0 12px; }
+    ul, ol { margin:0; padding-left:19px; color:#5d665b; font-size:13px; line-height:1.9; }
+    .step-button { border:0; background:var(--green); color:white; border-radius:12px; padding:12px 16px; margin-top:20px; font-weight:750; }
+    @media (max-width:720px) {
+      .app { padding:0 16px 45px; }
+      header { height:66px; }
+      .header-note { display:none; }
+      .hero { padding:25px 22px; grid-template-columns:1fr .55fr; margin-top:20px; }
+      .hero-art { font-size:75px; }
+      .grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+      .food-art { height:135px; font-size:61px; }
+      .card-body { padding:13px; }
+      .card-title { font-size:15px; }
+      .recipe-columns { grid-template-columns:1fr; gap:18px; }
+    }
+    @media (max-width:420px) {
+      .grid { grid-template-columns:1fr 1fr; }
+      .food-art { height:116px; font-size:52px; }
+      .card-desc { min-height:54px; }
+      .hero { grid-template-columns:1fr; }
+      .hero-art { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><div class="brand-mark">♨</div> DapurKita</div>
+      <div class="header-note">Masak enak, nggak harus ribet.</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Inspirasi masak hari ini</div>
+        <h1>Masakan enak,<br>mulai dari rumah.</h1>
+        <p>Temukan resep sederhana dengan bahan yang mudah dicari dan langkah memasak yang gampang diikuti.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">🍲</div>
+    </section>
+
+    <div class="search-wrap">
+      <span>⌕</span>
+      <input id="search" type="search" placeholder="Cari nama makanan atau bahan..." autocomplete="off">
+    </div>
+
+    <div class="section-head">
+      <div><h2 id="listTitle">Resep pilihan</h2><div class="sub" id="resultCount">Pilihan masakan untuk sehari-hari</div></div>
+      <div class="toolbar"><button class="text-button" id="favoritesToggle">♡ Favorit</button></div>
+    </div>
+    <nav class="categories" id="categories" aria-label="Kategori resep"></nav>
+    <main class="grid" id="recipeGrid"></main>
+
+    <footer>© 2026 DapurKita · Developer: <strong>Kiko</strong> · Dibuat untuk menemani masak sehari-hari.</footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="modal">
+      <div class="modal-top"><span id="modalEmoji">🍛</span><button class="close" id="closeModal" aria-label="Tutup">×</button></div>
+      <div class="modal-content">
+        <div class="card-category" id="modalCategory"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div class="meta"><span id="modalTime"></span><span id="modalLevel"></span></div>
+        <div class="recipe-columns">
+          <section><h3>Bahan-bahan</h3><ul id="modalIngredients"></ul></section>
+          <section><h3>Cara membuat</h3><ol id="modalSteps"></ol></section>
+        </div>
+        <button class="step-button" id="modalFavorite">♡ Simpan ke favorit</button>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const recipes = [
+      {id:1,name:"Nasi Goreng Sederhana",category:"Makanan",emoji:"🍳",time:"15 menit",level:"Mudah",desc:"Menu praktis dengan bumbu dapur yang mudah ditemukan.",ingredients:["1 piring nasi putih","1 butir telur","2 siung bawang putih, cincang","2 siung bawang merah, iris","1 sdm kecap manis","Garam dan minyak secukupnya"],steps:["Panaskan sedikit minyak, tumis bawang merah dan bawang putih hingga harum.","Masukkan telur, lalu orak-arik hingga matang.","Masukkan nasi dan kecap manis. Aduk sampai bumbu merata.","Beri garam secukupnya, aduk sebentar, lalu sajikan."]},
+      {id:2,name:"Soto Ayam Rumahan",category:"Makanan",emoji:"🍜",time:"45 menit",level:"Sedang",desc:"Kuah hangat gurih yang cocok disantap kapan saja.",ingredients:["300 g ayam","1,2 liter air","3 siung bawang putih","4 siung bawang merah","1 ruas kunyit dan jahe","Serai, daun salam, garam","Kol, soun, dan jeruk nipis"],steps:["Rebus ayam hingga matang, angkat ayam dan sisihkan kaldunya.","Haluskan bawang, kunyit, dan jahe. Tumis hingga harum.","Masukkan bumbu tumis, serai, dan daun salam ke dalam kaldu.","Suwir ayam, lalu sajikan bersama kol, soun, kuah, dan jeruk nipis."]},
+      {id:3,name:"Pisang Goreng",category:"Camilan",emoji:"🍌",time:"20 menit",level:"Mudah",desc:"Camilan renyah sederhana untuk teman minum teh.",ingredients:["5 buah pisang matang","100 g tepung terigu","1 sdm gula","Sejumput garam","Air secukupnya","Minyak untuk menggoreng"],steps:["Campur tepung, gula, garam, dan air hingga menjadi adonan kental.","Kupas pisang dan belah sesuai selera.","Celupkan pisang ke adonan hingga terbalut rata.","Goreng dalam minyak panas dengan api sedang sampai keemasan."]},
+      {id:4,name:"Es Teh Lemon",category:"Minuman",emoji:"🍋",time:"5 menit",level:"Mudah",desc:"Minuman segar dengan perpaduan teh dan lemon.",ingredients:["1 kantong teh celup","200 ml air panas","1/2 buah lemon","2 sdt gula atau madu","Es batu secukupnya"],steps:["Seduh teh dengan air panas selama 3–4 menit.","Tambahkan gula atau madu, lalu aduk hingga larut.","Peras sedikit lemon ke dalam teh.","Tuang ke gelas berisi es batu dan tambahkan irisan lemon."]},
+      {id:5,name:"Telur Balado",category:"Makanan",emoji:"🥚",time:"25 menit",level:"Mudah",desc:"Telur rebus dengan sambal merah yang menggugah selera.",ingredients:["4 butir telur rebus","5 cabai merah","3 siung bawang merah","2 siung bawang putih","1 buah tomat","Garam dan gula secukupnya","Minyak secukupnya"],steps:["Haluskan cabai, bawang merah, bawang putih, dan tomat.","Tumis bumbu hingga matang dan harum.","Tambahkan garam serta sedikit gula, lalu koreksi rasa.","Masukkan telur rebus dan aduk perlahan hingga terbalut sambal."]},
+      {id:6,name:"Puding Cokelat",category:"Dessert",emoji:"🍮",time:"20 menit",level:"Mudah",desc:"Puding lembut dengan rasa cokelat untuk pencuci mulut.",ingredients:["1 bungkus agar-agar cokelat","500 ml susu cair","3 sdm gula","1 sdm bubuk kakao"],steps:["Campurkan agar-agar, susu, gula, dan bubuk kakao di panci.","Aduk rata sebelum dipanaskan agar tidak menggumpal.","Masak sambil diaduk hingga mendidih.","Tuang ke cetakan, dinginkan, lalu simpan di kulkas hingga set."]},
+      {id:7,name:"Tumis Kangkung",category:"Makanan",emoji:"🥬",time:"10 menit",level:"Mudah",desc:"Sayur cepat masak dengan bawang dan sedikit cabai.",ingredients:["1 ikat kangkung, siangi","3 siung bawang putih","3 siung bawang merah","2 cabai merah","1 sdm saus tiram (opsional)","Garam dan minyak secukupnya"],steps:["Cuci kangkung hingga bersih dan tiriskan.","Iris bawang dan cabai, lalu tumis sampai harum.","Masukkan kangkung dan saus tiram jika suka.","Aduk cepat hingga layu, bumbui, lalu segera sajikan."]},
+      {id:8,name:"Jus Mangga",category:"Minuman",emoji:"🥭",time:"5 menit",level:"Mudah",desc:"Jus buah manis dan segar yang mudah dibuat.",ingredients:["1 buah mangga matang","150 ml air dingin atau susu","1 sdt madu (opsional)","Es batu secukupnya"],steps:["Kupas mangga dan potong kecil-kecil.","Masukkan mangga, air atau susu, dan madu ke blender.","Proses hingga halus dan tercampur rata.","Tuang ke gelas dan sajikan dingin."]}
+    ];
+
+    const categories = ["Semua", "Makanan", "Minuman", "Camilan", "Dessert"];
+    const grid = document.getElementById("recipeGrid");
+    const search = document.getElementById("search");
+    const categoryNav = document.getElementById("categories");
+    const favoritesToggle = document.getElementById("favoritesToggle");
+    let activeCategory = "Semua";
+    let favoritesOnly = false;
+    let currentRecipe = null;
+    let favorites = [];
+    try { favorites = JSON.parse(localStorage.getItem("dapurkita-favorites") || "[]"); } catch (_) { favorites = []; }
+
+    function saveFavorites() {
+      try { localStorage.setItem("dapurkita-favorites", JSON.stringify(favorites)); } catch (_) {}
+    }
+    function renderCategories() {
+      categoryNav.innerHTML = categories.map(category =>
+        `<button class="chip ${activeCategory === category ? "active" : ""}" data-category="${category}">${category}</button>`
+      ).join("");
+    }
+    function toggleFavorite(id) {
+      favorites = favorites.includes(id) ? favorites.filter(item => item !== id) : [...favorites, id];
+      saveFavorites();
+      render();
+      if (currentRecipe) updateModalFavorite();
+    }
+    function cardTemplate(recipe) {
+      const saved = favorites.includes(recipe.id);
+      return `<article class="recipe-card" data-open="${recipe.id}">
+        <div class="food-art"><span>${recipe.emoji}</span><span class="time-pill">◷ ${recipe.time}</span>
+          <button class="fav ${saved ? "saved" : ""}" data-fav="${recipe.id}" aria-label="${saved ? "Hapus dari" : "Tambah ke"} favorit">${saved ? "♥" : "♡"}</button>
+        </div>
+        <div class="card-body"><div class="card-category">${recipe.category}</div><h3 class="card-title">${recipe.name}</h3>
+          <p class="card-desc">${recipe.desc}</p><div class="card-foot"><span>◷ ${recipe.time}</span><span>${recipe.level}</span></div></div>
+      </article>`;
+    }
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const filtered = recipes.filter(recipe => {
+        const matchesCategory = activeCategory === "Semua" || recipe.category === activeCategory;
+        const matchesSearch = [recipe.name, recipe.category, recipe.desc, ...recipe.ingredients].join(" ").toLowerCase().includes(term);
+        const matchesFavorite = !favoritesOnly || favorites.includes(recipe.id);
+        return matchesCategory && matchesSearch && matchesFavorite;
+      });
+      grid.innerHTML = filtered.length ? filtered.map(cardTemplate).join("") :
+        `<div class="empty"><div style="font-size:34px;margin-bottom:8px">🥣</div><strong>Resep belum ditemukan</strong><div class="sub">Coba kata kunci atau kategori lainnya.</div></div>`;
+      document.getElementById("listTitle").textContent = favoritesOnly ? "Resep favorit" : "Resep pilihan";
+      document.getElementById("resultCount").textContent = `${filtered.length} resep tersedia`;
+      favoritesToggle.textContent = favoritesOnly ? "← Semua resep" : "♡ Favorit";
+      renderCategories();
+    }
+    function openRecipe(id) {
+      currentRecipe = recipes.find(recipe => recipe.id === id);
+      if (!currentRecipe) return;
+      const r = currentRecipe;
+      document.getElementById("modalEmoji").textContent = r.emoji;
+      document.getElementById("modalCategory").textContent = r.category;
+      document.getElementById("modalTitle").textContent = r.name;
+      document.getElementById("modalDescription").textContent = r.desc;
+      document.getElementById("modalTime").textContent = `◷ ${r.time}`;
+      document.getElementById("modalLevel").textContent = `✦ ${r.level}`;
+      document.getElementById("modalIngredients").innerHTML = r.ingredients.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("modalSteps").innerHTML = r.steps.map(item => `<li>${item}</li>`).join("");
+      updateModalFavorite();
+      document.getElementById("modalBackdrop").classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+    function updateModalFavorite() {
+      if (!currentRecipe) return;
+      const saved = favorites.includes(currentRecipe.id);
+      document.getElementById("modalFavorite").textContent = saved ? "♥ Tersimpan di favorit" : "♡ Simpan ke favorit";
+    }
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("show");
+      document.body.style.overflow = "";
+      currentRecipe = null;
+    }
+
+    categoryNav.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      favoritesOnly = false;
+      render();
+    });
+    grid.addEventListener("click", event => {
+      const favoriteButton = event.target.closest("[data-fav]");
+      if (favoriteButton) { event.stopPropagation(); toggleFavorite(Number(favoriteButton.dataset.fav)); return; }
+      const card = event.target.closest("[data-open]");
+      if (card) openRecipe(Number(card.dataset.open));
+    });
+    search.addEventListener("input", render);
+    favoritesToggle.addEventListener("click", () => { favoritesOnly = !favoritesOnly; render(); });
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", event => {
+      if (event.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("modalFavorite").addEventListener("click", () => {
+      if (currentRecipe) toggleFavorite(currentRecipe.id);
+    });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+    render();
+  </script>
+</body>
+</html>
